@@ -371,3 +371,8 @@ section{padding-block:clamp(56px,8vw,100px)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv.pre{transform:none;opacity:1}
 }
+
+/* ---------- đối tác: chỉ logo ---------- */
+.partners{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:32px}
+.partners img{height:110px;width:auto;border-radius:16px}
+#doi-tac .sec-head{margin-bottom:20px}
