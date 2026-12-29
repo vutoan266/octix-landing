@@ -16,6 +16,7 @@ PAGES = {  # file -> đường dẫn trên web
     "nguoi-sang-lap/index.html": "/nguoi-sang-lap/",
     "tuyen-dung/index.html": "/tuyen-dung/",
     "khoa-hoc/scratch/index.html": "/khoa-hoc/scratch/",
+    "khoa-hoc/robotics/index.html": "/khoa-hoc/robotics/",
     "chinh-sach-bao-mat/index.html": "/chinh-sach-bao-mat/",
 }
 

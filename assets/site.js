@@ -1,4 +1,4 @@
-/* Octix · header dùng chung: menu Khoá học, menu điện thoại, nền header khi cuộn, hiện dần khi cuộn tới. */
+/* Octix · header dùng chung: menu Lớp học, Đăng nhập, menu điện thoại, nền header khi cuộn, hiện dần khi cuộn tới. */
 (function(){
   var nav=document.getElementById('nav'); if(!nav) return;
 
@@ -27,7 +27,7 @@
     b.addEventListener('click',function(){ set(!nav.classList.contains('open')); });
     m.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
     addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
-    matchMedia('(min-width:861px)').addEventListener('change',function(e){ if(e.matches) set(false); });
+    matchMedia('(min-width:961px)').addEventListener('change',function(e){ if(e.matches) set(false); });
   }
 
   /* hiện dần khi cuộn tới (chỉ áp cho khối .rv nằm dưới màn hình đầu) */
