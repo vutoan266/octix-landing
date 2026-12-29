@@ -413,12 +413,13 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
           <small class="form-note" style="display:block;margin-top:8px">Bé mang laptop hoặc máy tính bảng/iPad, sạc đầy pin. Lớp Robotics có bộ robot Octix chuẩn bị sẵn.</small>
         </fieldset>
         <label for="f-note" id="f-note-wrap">Ghi chú<textarea id="f-note" name="note" rows="2" placeholder="Bé đã biết dùng máy tính chưa, ba mẹ muốn hỏi gì thêm…"></textarea></label>
-        <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="consent" value="1"><span>Tôi là ba mẹ / người giám hộ của bé và đồng ý để Octix dùng thông tin trên để liên hệ, xác nhận chỗ và xếp lớp, theo <a href="/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a>.</span></label>
+        <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="consent" value="1"><span>Tôi là ba, mẹ hoặc người giám hộ hợp pháp của bé, đồng ý để Octix thu thập, lưu trữ và xử lý thông tin trên để liên hệ tư vấn, xác nhận chỗ và xếp lớp. Tôi biết thông tin được lưu trên dịch vụ đám mây, có máy chủ đặt ở nước ngoài, như ghi trong <a href="/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a>.</span></label>
+        <label class="consent" for="f-kid-ok" id="f-kid-ok-wrap" hidden><input type="checkbox" id="f-kid-ok" name="kid_ok" value="1"><span>Bé từ đủ 7 tuổi: ba mẹ đã nói với bé và bé đồng ý cho Octix dùng thông tin đăng ký lớp học.</span></label>
         <p class="err" id="err" role="alert" hidden></p>
         <button class="btn btn-ink" type="submit">Gửi đăng ký</button>
         <p class="form-note" id="ev-assure" hidden>Miễn phí, không đặt cọc, không ràng buộc. Bé học thử, thấy hợp thì ba mẹ mới đăng ký lớp chính thức.</p>
         <div id="ev-zalo" hidden><a class="btn btn-zalo" href="https://zalo.me/0862326416" target="_blank" rel="noopener">Hoặc nhắn Zalo giữ chỗ</a></div>
-        <p class="form-note">Thông tin chỉ dùng để Octix liên hệ tư vấn cho bé. Octix không bán hay chia sẻ cho bên khác.</p>
+        <p class="form-note">Thông tin chỉ dùng để Octix liên hệ tư vấn và xếp lớp cho bé. Octix không bán thông tin và không dùng cho quảng cáo của bên khác. Thông tin được lưu qua các dịch vụ kỹ thuật ghi trong Chính sách bảo mật.</p>
       </div>
       <div class="done" id="done" hidden>
         <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
@@ -511,6 +512,11 @@ const UTM = (function(){
   const form = document.getElementById('form'), err = document.getElementById('err');
   const fields = document.getElementById('form-fields'), done = document.getElementById('done');
   const REG_LEAD = document.getElementById('reg-lead').textContent;
+  /* bé từ đủ 7 tuổi: cần thêm sự đồng ý của bé (Luật 91/2025) */
+  const ageSel = document.getElementById('f-age'), kidOkWrap = document.getElementById('f-kid-ok-wrap');
+  const age7 = () => { const n = parseInt(ageSel.value, 10); return !(n >= 5 && n < 7); };
+  const kidOkToggle = () => { kidOkWrap.hidden = !ageSel.value || !age7(); };
+  ageSel.addEventListener('change', kidOkToggle);
 
   /* ===== lớp miễn phí: thanh trên cùng, khối sự kiện, số chỗ còn, danh sách chờ ===== */
   const EV = { on: Date.now() < Date.parse(EVENT.until), taken: null };
@@ -554,6 +560,7 @@ const UTM = (function(){
     if(!/^(\+?84|0)\d{9,10}$/.test(phone)){ err.textContent='Số điện thoại chưa đúng. Ba mẹ nhập 10 số, ví dụ 0912 345 678.'; err.hidden=false; form.querySelector('#f-phone').focus(); return; }
     if(!fd.get('age')){ err.textContent='Ba mẹ chọn tuổi của bé giúp Octix nhé.'; err.hidden=false; form.querySelector('#f-age').focus(); return; }
     if(!fd.get('consent')){ err.textContent='Ba mẹ đánh dấu ô đồng ý ở trên giúp Octix nhé.'; err.hidden=false; form.querySelector('#f-consent').focus(); return; }
+    if(age7() && !fd.get('kid_ok')){ err.textContent='Bé từ đủ 7 tuổi, ba mẹ hỏi ý bé rồi đánh dấu ô thứ hai giúp Octix nhé.'; err.hidden=false; form.querySelector('#f-kid-ok').focus(); return; }
     err.hidden=true;
     const isEv = evSel(), isWait = isEv && evFull();
     const course = (fd.get('course')||'').toString();
@@ -564,12 +571,12 @@ const UTM = (function(){
       const setLoading=on=>{ if(!btn) return; btn.disabled=on; btn.classList.toggle('loading',on); btn.setAttribute('aria-busy',on?'true':'false');
         btn.innerHTML=on?'<span class="spin" aria-hidden="true"></span>Đang gửi…':btnLabel(); };
       setLoading(true);
-      const payload={ 'Lớp quan tâm':data.course||'—', 'Tên ba mẹ':data.parent, 'SĐT/Zalo':data.phone, 'Tên bé':data.kid||'—', 'Tuổi':data.age, 'Giờ học mong muốn':data.time||'—', 'Máy của bé':data.laptop||'—', 'Ghi chú':data.note||'—', 'Đồng ý xử lý dữ liệu':'Có, lúc '+new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' (chính sách cập nhật 29/12/2026)',
+      const payload={ 'Lớp quan tâm':data.course||'—', 'Tên ba mẹ':data.parent, 'SĐT/Zalo':data.phone, 'Tên bé':data.kid||'—', 'Tuổi':data.age, 'Giờ học mong muốn':data.time||'—', 'Máy của bé':data.laptop||'—', 'Ghi chú':data.note||'—', 'Bé đồng ý (từ đủ 7 tuổi)':age7()?'Có':'Bé dưới 7 tuổi', 'Đồng ý xử lý dữ liệu':'Có, lúc '+new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' (chính sách cập nhật 29/12/2026)',
         _subject:(isEv?(isWait?'Danh sách chờ ':'Đăng ký ')+EVENT.short:'Đăng ký học thử'+(data.course&&data.course.length<10?' '+data.course:''))+': '+data.parent+' · '+data.phone, _template:'table', _captcha:'false' };
       if(isEv) payload['Lớp']=evText;
       if(UTM.utm_source) payload['Nguồn quảng cáo']=[UTM.utm_source,UTM.utm_medium,UTM.utm_campaign].filter(Boolean).join(' · ');
       const lead={ source:'web', parent_name:String(data.parent).trim().slice(0,120), phone:data.phone.slice(0,20), kid_name:(data.kid||'').toString().trim().slice(0,120)||null,
-        kid_age:String(data.age).slice(0,60), preferred_times:data.time.slice(0,200)||null, has_laptop:(data.laptop||'').toString().slice(0,60)||null, note:[data.course?'[Lớp: '+data.course+']':'',(data.note||'').toString().trim()].filter(Boolean).join(' ').slice(0,2000)||null };
+        kid_age:String(data.age).slice(0,60), preferred_times:data.time.slice(0,200)||null, has_laptop:(data.laptop||'').toString().slice(0,60)||null, note:['[Đồng ý: chính sách 29/12/2026'+(age7()?', bé đồng ý':'')+']',data.course?'[Lớp: '+data.course+']':'',(data.note||'').toString().trim()].filter(Boolean).join(' ').slice(0,2000)||null };
       /* mỗi yêu cầu tối đa 15 giây, để nút không treo mãi */
       const fetchT=(url,opt)=>{ const c=new AbortController(); const t=setTimeout(()=>c.abort(),15000);
         return fetch(url,Object.assign({keepalive:true,signal:c.signal},opt)).finally(()=>clearTimeout(t)); };
@@ -608,7 +615,7 @@ const UTM = (function(){
     done.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
     const dt=document.getElementById('done-title'); dt.setAttribute('tabindex','-1'); dt.focus({preventScroll:true});
   });
-  document.getElementById('again').addEventListener('click', ()=>{ form.reset(); done.hidden=true; fields.hidden=false; if(EV.on) evToggle(); });
+  document.getElementById('again').addEventListener('click', ()=>{ form.reset(); kidOkToggle(); done.hidden=true; fields.hidden=false; if(EV.on) evToggle(); });
 
 })();
 </script>
