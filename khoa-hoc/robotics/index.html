@@ -123,6 +123,7 @@ if(OCTIX_PH.key && !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)){
 /* sự kiện riêng: bấm Zalo, bấm gọi */
 document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||!window.posthog||!posthog.capture) return;
   var h=a.getAttribute('href')||''; if(h.indexOf('zalo.me')>-1) posthog.capture('bam_zalo',{vi_tri:a.className||'link'});
+  else if(h.indexOf('m.me/')>-1) posthog.capture('bam_messenger',{vi_tri:a.className||'link'});
   else if(h.indexOf('tel:')===0) posthog.capture('bam_goi',{vi_tri:a.className||'link'}); },true);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -195,7 +196,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
 <section id="nhom-lop">
   <div class="wrap">
     <div class="sec-head rv"><span class="eb" style="color:var(--blue)">Ba nhóm lớp, từ 5 đến 15 tuổi</span><h2>Con học cùng các bạn bằng tuổi</h2><p>Octix xếp con vào nhóm theo lớp ở trường. Cả ba nhóm học 90 phút mỗi buổi.</p></div>
-    <div class="miles"><div class="mile rv"><span class="lv" style="background:var(--blue-soft);color:var(--blue)">Junior</span><h3>Từ 5 tuổi đến lớp 2</h3><p>Lắp mô hình con vật, xe cộ, trò chơi; mỗi buổi một chủ đề; kể chuyện theo mô hình.</p><p class="eg"><b>Lập trình:</b> Khối hình, rồi khối chữ</p></div><div class="mile rv"><span class="lv" style="background:var(--blue-soft);color:var(--blue)">Middle</span><h3>Lớp 3 đến lớp 5</h3><p>Bánh răng và truyền động, cảm biến màu và khoảng cách, chạy robot trên sa bàn.</p><p class="eg"><b>Lập trình:</b> Khối chữ (giống Scratch)</p></div><div class="mile rv"><span class="lv" style="background:var(--blue-soft);color:var(--blue)">Senior</span><h3>Lớp 6 đến lớp 9</h3><p>Tự thiết kế robot theo yêu cầu, làm nhiều nhiệm vụ trên sa bàn, tự đề xuất và so sánh cách giải.</p><p class="eg"><b>Lập trình:</b> Khối chữ nâng cao, làm quen viết code</p></div></div>
+    <div class="miles"><div class="mile rv"><span class="lv" style="background:var(--blue-soft);color:var(--blue)">Junior</span><h3>Từ 5 tuổi đến lớp 2</h3><p>Lắp mô hình con vật, xe cộ, trò chơi; mỗi buổi một chủ đề; kể chuyện theo mô hình.</p><p class="eg"><b>Lập trình:</b> Khối hình, rồi khối chữ</p></div><div class="mile rv"><span class="lv" style="background:var(--blue-soft);color:var(--blue)">Middle</span><h3>Lớp 3 đến lớp 5</h3><p>Bánh răng và truyền động, cảm biến màu và khoảng cách, chạy robot trên sa bàn.</p><p class="eg"><b>Lập trình:</b> Khối chữ</p></div><div class="mile rv"><span class="lv" style="background:var(--blue-soft);color:var(--blue)">Senior</span><h3>Lớp 6 đến lớp 9</h3><p>Tự thiết kế robot theo yêu cầu, làm nhiều nhiệm vụ trên sa bàn, tự đề xuất và so sánh cách giải.</p><p class="eg"><b>Lập trình:</b> Khối chữ nâng cao, làm quen viết code</p></div></div>
   </div>
 </section>
 <section class="alt" id="buoi-hoc">
@@ -275,7 +276,10 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     </div>
   </div>
 </footer>
-<a class="zalo-fab" href="https://zalo.me/0862326416" target="_blank" rel="noopener" aria-label="Chat Zalo với Octix">Zalo</a>
+<div class="fabs">
+  <a class="fab fab-mess" href="https://m.me/octix.phanthiet" target="_blank" rel="noopener" aria-label="Nhắn Messenger cho Octix"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.1 7.1v3.3l3-1.7c1.2.3 2.5.5 3.9.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.8-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg></a>
+  <a class="fab fab-zalo" href="https://zalo.me/0862326416" target="_blank" rel="noopener" aria-label="Chat Zalo với Octix">Zalo</a>
+</div>
 <!-- /octix:footer -->
 
 <script src="/assets/site.js" defer></script>

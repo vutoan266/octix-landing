@@ -100,6 +100,14 @@
     },
     {
      "@type": "Question",
+     "name": "Con học cả Scratch và Robotics được không?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Được. Với combo Full Stack Kid, mỗi tuần con học 1 buổi Scratch và 1 buổi Robotics. Học phí tính theo từng lớp, Octix xếp hai buổi hợp lịch của con."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Học phí bao nhiêu?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -159,6 +167,7 @@ if(OCTIX_PH.key && !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)){
 /* sự kiện riêng: bấm Zalo, bấm gọi */
 document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||!window.posthog||!posthog.capture) return;
   var h=a.getAttribute('href')||''; if(h.indexOf('zalo.me')>-1) posthog.capture('bam_zalo',{vi_tri:a.className||'link'});
+  else if(h.indexOf('m.me/')>-1) posthog.capture('bam_messenger',{vi_tri:a.className||'link'});
   else if(h.indexOf('tel:')===0) posthog.capture('bam_goi',{vi_tri:a.className||'link'}); },true);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -217,7 +226,6 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
 <section class="hero stripes">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill"><b>MỚI</b> Học thử Scratch miễn phí 09 và 10/01/2027</span>
       <h1>Con tự làm ra <span class="w">game</span> và <span class="w">robot</span> của riêng mình</h1>
       <p class="lead">Lớp Lập trình Scratch và Robotics tại Phan Thiết. Mỗi buổi con làm xong một sản phẩm, lớp sĩ số nhỏ, thầy kèm từng bé.</p>
       <div class="cta">
@@ -274,6 +282,25 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
           <span class="go">Xem lớp Robotics <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </div>
       </a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="combo">
+  <div class="wrap">
+    <div class="combo rv">
+      <div>
+        <span class="eb" style="color:var(--g)">Combo cả tuần</span>
+        <h2>Full Stack Kid</h2>
+        <p>Mỗi tuần con học 2 buổi: <b>1 buổi Scratch tự làm game</b> và <b>1 buổi Robotics tự lắp và lập trình robot</b>.</p>
+        <p class="sub">Học phí tính theo từng lớp. Ba mẹ đánh dấu cả hai lớp trong form, Octix xếp hai buổi hợp lịch của con.</p>
+      </div>
+      <div class="combo-days">
+        <div class="day"><small>Buổi 1 trong tuần</small><b>Lập trình Scratch</b><span>Con làm xong một game</span></div>
+        <div class="plus" aria-hidden="true">+</div>
+        <div class="day robo"><small>Buổi 2 trong tuần</small><b>Robotics</b><span>Con lắp và lập trình một robot</span></div>
+        <a class="btn btn-g" href="#dang-ky">Đăng ký học thử cả hai lớp</a>
+      </div>
     </div>
   </div>
 </section>
@@ -350,6 +377,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
 <details class="rv"><summary>Con mấy tuổi thì học được?</summary><p>Lớp Robotics nhận bé từ 5 đến 15 tuổi, chia 3 nhóm: Junior (từ 5 tuổi đến lớp 2), Middle (lớp 3 đến lớp 5) và Senior (lớp 6 đến lớp 9). Lớp Scratch: con đọc được chữ là học được, bé chưa biết Scratch học 4 buổi Nhập môn trước.</p></details>
 <details class="rv"><summary>Con chưa biết dùng máy tính có học được không?</summary><p>Được. Nhập môn Scratch bắt đầu từ cách cầm chuột và kéo thả. Robotics nhóm Junior lập trình bằng khối hình, bé nhỏ cũng làm được.</p></details>
 <details class="rv"><summary>Khi nào con vào lớp được?</summary><p>Bất kỳ tuần nào. Hai lớp học liên tục, 1 buổi mỗi tuần, mỗi buổi 90 phút. Mỗi buổi là một sản phẩm trọn vẹn nên bé vào lớp giữa chừng vẫn theo kịp.</p></details>
+<details class="rv"><summary>Con học cả Scratch và Robotics được không?</summary><p>Được. Với combo Full Stack Kid, mỗi tuần con học 1 buổi Scratch và 1 buổi Robotics. Học phí tính theo từng lớp, Octix xếp hai buổi hợp lịch của con.</p></details>
 <details class="rv"><summary>Học phí bao nhiêu?</summary><p>Scratch: 350.000đ cho 4 buổi (giá thường 400.000đ), gói quý 12 buổi 1.050.000đ (giá thường 1.200.000đ), Nhập môn 4 buổi 350.000đ. Robotics: 700.000đ cho 4 buổi (giá thường 800.000đ), gói quý 12 buổi 2.100.000đ (giá thường 2.400.000đ). Giá ưu đãi khai trương áp dụng từ 08/01 đến 08/02/2027. Buổi học thử miễn phí.</p></details>
 <details class="rv"><summary>Con cần mang gì?</summary><p>Lớp Scratch: bé mang laptop hoặc máy tính bảng, sạc đầy pin. Lớp Robotics: Octix chuẩn bị bộ robot, bé mang laptop hoặc máy tính bảng để lập trình.</p></details>
 <details class="rv"><summary>Ba mẹ có ngồi trong lớp không?</summary><p>Ba mẹ đưa bé tới lớp rồi về hoặc đi việc riêng. Cuối mỗi tháng bé thuyết trình sản phẩm của mình, Octix quay lại và gửi ba mẹ xem.</p></details>
@@ -363,7 +391,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     <div>
       <span class="eb">Buổi đầu học thử miễn phí</span>
       <h2>Đăng ký cho con học thử</h2>
-      <p class="lead" id="reg-lead">Buổi học thử Scratch đầu tiên: thứ Bảy 09/01 và Chủ nhật 10/01/2027 tại D2 Nguyễn Gia Tú. Lớp Robotics, Octix gọi lại để hẹn buổi thử. Ba mẹ điền thông tin, Octix gọi lại qua Zalo trong ngày để chọn buổi hợp lịch của con.</p>
+      <p class="lead" id="reg-lead">Ba mẹ điền thông tin, Octix gọi lại qua Zalo trong ngày để chọn buổi hợp lịch của con.</p>
       <ul class="ticks">
         <li>Miễn phí, không đặt cọc, không ràng buộc</li>
         <li>Con làm xong một sản phẩm ngay buổi đầu</li>
@@ -375,11 +403,11 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
       <div id="form-fields" style="display:flex;flex-direction:column;gap:16px">
         <label class="ev-pick" for="f-ev" id="ev-pick" hidden><input type="checkbox" id="f-ev" name="ev" checked><span><b id="ev-pick-t">Đăng ký buổi học thử</b><small><span data-ev="time"></span> · <span data-ev="place"></span></small></span></label>
         <fieldset id="f-class">
-          <legend>Lớp ba mẹ quan tâm</legend>
+          <legend>Lớp ba mẹ quan tâm (chọn được nhiều lớp)</legend>
           <div class="chips">
-            <label for="c1"><input type="radio" id="c1" name="course" value="Scratch"><span>Lập trình Scratch</span></label>
-            <label for="c2"><input type="radio" id="c2" name="course" value="Robotics"><span>Robotics</span></label>
-            <label for="c3"><input type="radio" id="c3" name="course" value="Chưa biết, cần tư vấn"><span>Chưa biết, cần tư vấn</span></label>
+            <label for="c1"><input type="checkbox" id="c1" name="course" value="Scratch"><span>Lập trình Scratch</span></label>
+            <label for="c2"><input type="checkbox" id="c2" name="course" value="Robotics"><span>Robotics</span></label>
+            <label for="c3"><input type="checkbox" id="c3" name="course" value="Chưa biết, cần tư vấn"><span>Chưa biết, cần tư vấn</span></label>
           </div>
         </fieldset>
         <div class="row2">
@@ -395,23 +423,6 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
             </select>
           </label>
         </div>
-        <fieldset id="f-times">
-          <legend>Buổi tiện cho bé</legend>
-          <div class="chips">
-            <label for="t1"><input type="checkbox" id="t1" name="time" value="Sáng Thứ 7"><span>Sáng Thứ 7</span></label>
-            <label for="t2"><input type="checkbox" id="t2" name="time" value="Chiều Thứ 7"><span>Chiều Thứ 7</span></label>
-            <label for="t3"><input type="checkbox" id="t3" name="time" value="Sáng Chủ nhật"><span>Sáng Chủ nhật</span></label>
-            <label for="t4"><input type="checkbox" id="t4" name="time" value="Chiều Chủ nhật"><span>Chiều Chủ nhật</span></label>
-          </div>
-        </fieldset>
-        <fieldset id="f-laptop">
-          <legend>Bé sẽ mang máy nào?</legend>
-          <div class="chips">
-            <label for="l1"><input type="radio" id="l1" name="laptop" value="Laptop"><span>Laptop</span></label>
-            <label for="l2"><input type="radio" id="l2" name="laptop" value="Máy tính bảng/iPad"><span>Máy tính bảng/iPad</span></label>
-          </div>
-          <small class="form-note" style="display:block;margin-top:8px">Bé mang laptop hoặc máy tính bảng/iPad, sạc đầy pin. Lớp Robotics có bộ robot Octix chuẩn bị sẵn.</small>
-        </fieldset>
         <label for="f-note" id="f-note-wrap">Ghi chú<textarea id="f-note" name="note" rows="2" placeholder="Bé đã biết dùng máy tính chưa, ba mẹ muốn hỏi gì thêm…"></textarea></label>
         <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="consent" value="1"><span>Tôi là ba, mẹ hoặc người giám hộ hợp pháp của bé, đồng ý để Octix thu thập, lưu trữ và xử lý thông tin trên để liên hệ tư vấn, xác nhận chỗ và xếp lớp. Tôi biết thông tin được lưu trên dịch vụ đám mây, có máy chủ đặt ở nước ngoài, như ghi trong <a href="/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a>.</span></label>
         <label class="consent" for="f-kid-ok" id="f-kid-ok-wrap" hidden><input type="checkbox" id="f-kid-ok" name="kid_ok" value="1"><span>Bé từ đủ 7 tuổi: ba mẹ đã nói với bé và bé đồng ý cho Octix dùng thông tin đăng ký lớp học.</span></label>
@@ -479,7 +490,10 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     </div>
   </div>
 </footer>
-<a class="zalo-fab" href="https://zalo.me/0862326416" target="_blank" rel="noopener" aria-label="Chat Zalo với Octix">Zalo</a>
+<div class="fabs">
+  <a class="fab fab-mess" href="https://m.me/octix.phanthiet" target="_blank" rel="noopener" aria-label="Nhắn Messenger cho Octix"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.1 7.1v3.3l3-1.7c1.2.3 2.5.5 3.9.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.8-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg></a>
+  <a class="fab fab-zalo" href="https://zalo.me/0862326416" target="_blank" rel="noopener" aria-label="Chat Zalo với Octix">Zalo</a>
+</div>
 <!-- /octix:footer -->
 <script>
 /* ===== Form đăng ký gửi về lienhe@octix.vn qua FormSubmit ===== */
@@ -532,7 +546,7 @@ const UTM = (function(){
   }
   function evToggle(){
     const on = evSel();
-    document.getElementById('f-times').hidden = on;
+    const ft=document.getElementById('f-times'); if(ft) ft.hidden = on;
     ['f-kid-wrap','f-note-wrap'].forEach(id => document.getElementById(id).hidden = on);
     document.getElementById('ev-assure').hidden = !on;
     document.getElementById('reg-lead').textContent = on
@@ -563,7 +577,7 @@ const UTM = (function(){
     if(age7() && !fd.get('kid_ok')){ err.textContent='Bé từ đủ 7 tuổi, ba mẹ hỏi ý bé rồi đánh dấu ô thứ hai giúp Octix nhé.'; err.hidden=false; form.querySelector('#f-kid-ok').focus(); return; }
     err.hidden=true;
     const isEv = evSel(), isWait = isEv && evFull();
-    const course = (fd.get('course')||'').toString();
+    const course = fd.getAll('course').join(', ');
     const data = { course, parent:fd.get('parent'), phone, kid:fd.get('kid'), age:fd.get('age'), time:isEv?'':fd.getAll('time').join(', '), laptop:fd.get('laptop')||'', note:fd.get('note'), at:new Date().toISOString()};
     const evText = isEv ? (isWait ? 'Danh sách chờ ' : '') + EVENT.name + ' ' + EVENT.when + ' (' + EVENT.time + ', ' + EVENT.place + ')' : '';
     if(FORM_ENDPOINT){
@@ -571,8 +585,8 @@ const UTM = (function(){
       const setLoading=on=>{ if(!btn) return; btn.disabled=on; btn.classList.toggle('loading',on); btn.setAttribute('aria-busy',on?'true':'false');
         btn.innerHTML=on?'<span class="spin" aria-hidden="true"></span>Đang gửi…':btnLabel(); };
       setLoading(true);
-      const payload={ 'Lớp quan tâm':data.course||'—', 'Tên ba mẹ':data.parent, 'SĐT/Zalo':data.phone, 'Tên bé':data.kid||'—', 'Tuổi':data.age, 'Giờ học mong muốn':data.time||'—', 'Máy của bé':data.laptop||'—', 'Ghi chú':data.note||'—', 'Bé đồng ý (từ đủ 7 tuổi)':age7()?'Có':'Bé dưới 7 tuổi', 'Đồng ý xử lý dữ liệu':'Có, lúc '+new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' (chính sách cập nhật 29/12/2026)',
-        _subject:(isEv?(isWait?'Danh sách chờ ':'Đăng ký ')+EVENT.short:'Đăng ký học thử'+(data.course&&data.course.length<10?' '+data.course:''))+': '+data.parent+' · '+data.phone, _template:'table', _captcha:'false' };
+      const payload={ 'Lớp quan tâm':data.course||'—', 'Tên ba mẹ':data.parent, 'SĐT/Zalo':data.phone, 'Tên bé':data.kid||'—', 'Tuổi':data.age, 'Ghi chú':data.note||'—', 'Bé đồng ý (từ đủ 7 tuổi)':age7()?'Có':'Bé dưới 7 tuổi', 'Đồng ý xử lý dữ liệu':'Có, lúc '+new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' (chính sách cập nhật 29/12/2026)',
+        _subject:(isEv?(isWait?'Danh sách chờ ':'Đăng ký ')+EVENT.short:'Đăng ký học thử'+(data.course&&data.course.length<20?' '+data.course:''))+': '+data.parent+' · '+data.phone, _template:'table', _captcha:'false' };
       if(isEv) payload['Lớp']=evText;
       if(UTM.utm_source) payload['Nguồn quảng cáo']=[UTM.utm_source,UTM.utm_medium,UTM.utm_campaign].filter(Boolean).join(' · ');
       const lead={ source:'web', parent_name:String(data.parent).trim().slice(0,120), phone:data.phone.slice(0,20), kid_name:(data.kid||'').toString().trim().slice(0,120)||null,
