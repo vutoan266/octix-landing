@@ -387,13 +387,14 @@ section{padding-block:clamp(56px,8vw,100px)}
 .combo h2{font-size:clamp(32px,4.6vw,52px);font-weight:900;margin-top:10px;background:linear-gradient(90deg,#F6E3A8,#E2B85A 50%,#C8932E);-webkit-background-clip:text;background-clip:text;color:transparent}
 .combo p{margin-top:14px;color:rgba(255,255,255,.85)}
 .combo p.sub{font-size:15px;color:rgba(255,255,255,.65)}
-.combo-days{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
-.combo-days .day{background:var(--g);color:var(--ink);border-radius:20px;padding:20px}
-.combo-days .day.robo{background:#5F7BFF;color:#fff}
+.combo-days{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.combo-days .day{position:relative;overflow:hidden;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;border-radius:20px;padding:20px;border:1px solid rgba(232,190,92,.45);background:linear-gradient(180deg,rgba(13,18,51,0) 0%,rgba(13,18,51,.15) 30%,rgba(13,18,51,.95) 62%),url(/assets/img/hero-scratch.jpg) center top/cover}
+.combo-days .day.robo{background:linear-gradient(180deg,rgba(13,18,51,0) 0%,rgba(13,18,51,.15) 30%,rgba(13,18,51,.95) 62%),url(/assets/img/hero-robotics.jpg) center top/cover}
+.combo-days .day small{opacity:.9;color:#E2B85A}
 .combo-days small{display:block;font-size:13px;font-weight:600;opacity:.8}
 .combo-days b{display:block;font-family:var(--f-d);font-size:20px;margin-top:4px}
 .combo-days span{display:block;font-size:14.5px;margin-top:4px}
-.combo-days .plus{font-family:var(--f-d);font-weight:900;font-size:36px;color:var(--g)}
+.combo-days .plus{font-family:var(--f-d);font-weight:900;font-size:36px;color:#E2B85A;align-self:center}
 .combo-days .btn{grid-column:1/-1;justify-self:start}
 @media (max-width:860px){.combo{grid-template-columns:1fr}}
 @media (max-width:460px){.combo-days{grid-template-columns:1fr}.combo-days .plus{justify-self:center}}
