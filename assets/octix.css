@@ -17,7 +17,7 @@
   --blue:#2440F0;       /* xanh dương Robotics */
   --blue-soft:#E4ECFF;
   --bronze:#3A2A12;      /* vàng đồng đậm (Tony 30/12) */
-  --bronze-bg:radial-gradient(80% 140% at 100% 0%,rgba(226,184,90,.16),transparent 60%),linear-gradient(135deg,#140E05,#241909 60%,#170F06);
+  --bronze-bg:radial-gradient(80% 140% at 100% 0%,rgba(226,184,90,.10),transparent 60%),linear-gradient(135deg,#0A0703,#140E06 60%,#0C0904);
   --gold:#E2B85A; --gold-soft:#F6EBD3;
   --pink:#FF5C7A;
   /* đầu trang + hero (mẫu A) */
