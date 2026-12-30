@@ -1,16 +1,16 @@
-/* Octix · giao diện mới 12/2026. Màu chính xanh teal bảng hiệu mới #0D9488 (Tony 30/12), xanh mạ #9AD406 làm màu phụ.
+/* Octix · giao diện mới 12/2026. Đang dùng mẫu B (Tony 30/12): nền trắng + be, xanh mạ #9AD406 chỉ để nhấn.
    Đổi sang mẫu B (nền trắng, đầu trang trắng): thêm class "theme-b" vào thẻ <html>.
    Mọi màu nằm ở :root, sửa ở đây là đổi cả trang. */
 :root{
   --g:#9AD406;          /* xanh mạ bảng hiệu */
   --g-deep:#6E9A00;     /* xanh mạ đậm: viền, chữ nhỏ trên nền trắng */
   --g-text:#4C6B00;     /* chữ xanh trên nền trắng (đủ tương phản) */
-  --g-soft:#EEF8F6;     /* nền nhạt */
-  --g-soft2:#D6EFEA;
+  --g-soft:#FBF6EC;          /* be nhạt */     /* nền nhạt */
+  --g-soft2:#F3EAD7;
   --ink:#0D1233;        /* chữ chính, nút trên nền xanh */
   --ink-2:#1B2250;
   --mut:#4A5070;
-  --line:#DCEBE7;
+  --line:#ECE3D1;
   --bg:#FFFFFF;
   --sun:#FFC21A;        /* vàng ngôi sao logo */
   --teal:#0D9488;       /* màu chính: xanh teal bảng hiệu mới (Tony 30/12) */
@@ -18,8 +18,8 @@
   --blue-soft:#E4ECFF;
   --pink:#FF5C7A;
   /* đầu trang + hero (mẫu A) */
-  --hd-bg:var(--teal); --hd-fg:#fff; --hd-cta-bg:var(--g); --hd-cta-fg:var(--ink);
-  --hero-bg:var(--teal); --hero-fg:#fff; --hero-mut:rgba(255,255,255,.85); --hero-hl:var(--g);
+  --hd-bg:var(--g); --hd-fg:var(--ink); --hd-cta-bg:var(--ink); --hd-cta-fg:#fff;
+  --hero-bg:var(--g); --hero-fg:var(--ink); --hero-mut:#25330A; --hero-hl:#fff;
   --logo-ring:#FFFFFF; --logo-star:#FFD23F; --logo-txt:#FFFFFF;
   --f-d:"Lexend","Be Vietnam Pro",system-ui,sans-serif;
   --f-b:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -29,7 +29,7 @@
 /* Mẫu B: đầu trang trắng, logo màu, điểm nhấn xanh mạ */
 .theme-b{
   --hd-bg:#FFFFFF; --hd-fg:var(--ink); --hd-cta-bg:var(--g); --hd-cta-fg:var(--ink);
-  --hero-bg:#FFFFFF; --hero-fg:var(--ink); --hero-mut:var(--mut); --hero-hl:var(--g-text);
+  --hero-bg:#FFFFFF; --hero-fg:var(--ink); --hero-mut:var(--mut); --hero-hl:var(--g);
   --logo-ring:url(#rb); --logo-star:var(--sun); --logo-txt:var(--ink);
 }
 
@@ -144,11 +144,11 @@ section{padding-block:clamp(56px,8vw,100px)}
 
 /* ---------- hero trang chủ + trang lớp ---------- */
 .hero{background:var(--hero-bg);color:var(--hero-fg);position:relative;overflow:hidden;padding-block:clamp(36px,6vw,72px) clamp(56px,8vw,96px)}
-.theme-b .hero{background:linear-gradient(180deg,#fff 0%,var(--g-soft) 100%)}
+.theme-b .hero{background:radial-gradient(60% 80% at 85% 20%,rgba(154,212,6,.16),transparent 70%),linear-gradient(180deg,#FFFDF8 0%,#F7EEDC 100%)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(36px,5.6vw,66px);font-weight:800;margin-top:18px;letter-spacing:-.025em}
 .hero h1 .w{color:var(--hero-hl);-webkit-text-stroke:0}
-:root:not(.theme-b) .hero h1 .w{text-shadow:0 3px 0 var(--ink),2px 3px 0 var(--ink),-2px 3px 0 var(--ink),0 -1px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 1px 0 var(--ink)}
+.hero h1 .w{text-shadow:0 3px 0 var(--ink),2px 3px 0 var(--ink),-2px 3px 0 var(--ink),0 -1px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 1px 0 var(--ink)}
 .hero .lead{margin-top:18px;font-size:clamp(17px,1.6vw,20px);color:var(--hero-mut);max-width:40ch;font-weight:500}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero .cta .btn-line{border-color:var(--hero-fg);color:var(--hero-fg)}
@@ -319,7 +319,7 @@ section{padding-block:clamp(56px,8vw,100px)}
 
 /* ---------- trang con ---------- */
 .phero{background:var(--hero-bg);color:var(--hero-fg);padding-block:clamp(40px,6vw,72px)}
-.theme-b .phero{background:var(--g-soft)}
+.theme-b .phero{background:radial-gradient(60% 80% at 85% 20%,rgba(154,212,6,.16),transparent 70%),linear-gradient(180deg,#FFFDF8 0%,#F7EEDC 100%)}
 .phero .eb{color:var(--ink)}
 .phero h1{font-size:clamp(32px,5vw,56px);font-weight:800;margin-top:12px;max-width:20ch}
 .phero .lead{margin-top:16px;max-width:62ch;font-size:18px;color:var(--hero-mut);font-weight:500}
