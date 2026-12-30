@@ -292,6 +292,8 @@ section{padding-block:clamp(56px,8vw,100px)}
 .reg .lead{margin-top:16px;font-size:18px;color:#25330A;max-width:44ch}
 .theme-b .reg .lead{color:var(--mut)}
 .reg .ticks{margin-top:22px}
+.reg-tix{display:block;width:170px;height:auto;margin:24px 0 -14px 6px;filter:drop-shadow(0 10px 14px rgba(58,42,18,.14))}
+@media (max-width:900px){.reg-tix{width:130px;margin:18px auto -10px}}
 .teacher{display:flex;gap:14px;align-items:center;margin-top:26px;padding:14px;border-radius:18px;background:rgba(255,255,255,.75);text-decoration:none;max-width:460px}
 .teacher img{width:56px;height:56px;border-radius:50%;object-fit:cover}
 .teacher b{display:block;font-family:var(--f-d)}
