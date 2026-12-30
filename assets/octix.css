@@ -410,3 +410,20 @@ section{padding-block:clamp(56px,8vw,100px)}
 .faq .price-faq li>span:last-child{text-align:right;white-space:nowrap}
 .faq .price-faq s{color:#9AA0B4;font-size:13.5px;margin-left:4px;display:block}
 .faq .price-faq small{display:block;color:var(--mut);font-size:14px;line-height:1.55}
+/* Hình minh hoạ trang lớp (30/12) */
+.art-svg,.art-big,.mic,.sic{display:block;width:100%;height:auto}
+.steps li.with-art,.mile.with-art{padding-top:0;overflow:hidden}
+.steps li.with-art .art,.mile.with-art .art{margin:0 -20px 14px;background:var(--g-soft);padding:14px 20px 6px;border-bottom:1.5px solid var(--line)}
+.mile.with-art .art{margin:0 -24px 16px;padding:14px 24px 6px;background:var(--blue-soft)}
+.steps li.with-art .art svg,.mile.with-art .art svg{max-height:150px}
+.steps li.with-art::before{position:absolute;top:12px;left:12px;z-index:1;box-shadow:0 0 0 2px #fff}
+.sic-w{display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:var(--g-soft);margin-bottom:14px;padding:8px}
+.sic-w svg{width:100%;height:100%}
+.steps li:has(.sic-w)::before{position:absolute;top:12px;left:66px;width:24px;height:24px;border-radius:8px;font-size:13px;margin:0;box-shadow:0 0 0 2px #fff}
+.mile{position:relative}
+.mile-ic{position:absolute;top:16px;right:16px;width:64px}
+.big-art{margin-top:24px;max-width:440px}
+@media (max-width:760px){.big-art{max-width:340px}}
+.steps:not(.row) li:has(.sic-w){display:grid;grid-template-columns:64px 1fr;column-gap:16px;align-items:center}
+.steps:not(.row) li:has(.sic-w) .sic-w{grid-row:1/3;margin:0}
+.steps:not(.row) li:has(.sic-w) p{margin-top:2px}
