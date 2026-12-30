@@ -173,7 +173,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/octix.css?v=2612301100">
+<link rel="stylesheet" href="/assets/octix.css?v=2612301110">
 
 </head>
 <body>
@@ -632,7 +632,14 @@ const UTM = (function(){
   document.getElementById('again').addEventListener('click', ()=>{ form.reset(); kidOkToggle(); done.hidden=true; fields.hidden=false; if(EV.on) evToggle(); });
 
 })();
+
+/* Lớp quan tâm: chọn "Chưa biết" thì bỏ 2 lớp kia; chọn lại 1 lớp thì bỏ "Chưa biết" */
+document.querySelectorAll('input[name="course"]').forEach(cb=>cb.addEventListener('change',()=>{
+  if(!cb.checked) return;
+  const unsure=cb.value.startsWith('Chưa biết');
+  document.querySelectorAll('input[name="course"]').forEach(o=>{ if(o!==cb && (unsure || o.value.startsWith('Chưa biết'))) o.checked=false; });
+}));
 </script>
-<script src="/assets/site.js?v=2612301100" defer></script>
+<script src="/assets/site.js?v=2612301110" defer></script>
 </body>
 </html>
