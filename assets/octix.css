@@ -1,24 +1,25 @@
-/* Octix · giao diện mới 12/2026. Màu chính xanh dương logo #2440F0 (Tony 30/12), xanh mạ #9AD406 làm màu phụ.
+/* Octix · giao diện mới 12/2026. Màu chính xanh teal bảng hiệu mới #0D9488 (Tony 30/12), xanh mạ #9AD406 làm màu phụ.
    Đổi sang mẫu B (nền trắng, đầu trang trắng): thêm class "theme-b" vào thẻ <html>.
    Mọi màu nằm ở :root, sửa ở đây là đổi cả trang. */
 :root{
   --g:#9AD406;          /* xanh mạ bảng hiệu */
   --g-deep:#6E9A00;     /* xanh mạ đậm: viền, chữ nhỏ trên nền trắng */
   --g-text:#4C6B00;     /* chữ xanh trên nền trắng (đủ tương phản) */
-  --g-soft:#F2F5FF;     /* nền nhạt */
-  --g-soft2:#E4ECFF;
+  --g-soft:#EEF8F6;     /* nền nhạt */
+  --g-soft2:#D6EFEA;
   --ink:#0D1233;        /* chữ chính, nút trên nền xanh */
   --ink-2:#1B2250;
   --mut:#4A5070;
-  --line:#E1E6F5;
+  --line:#DCEBE7;
   --bg:#FFFFFF;
   --sun:#FFC21A;        /* vàng ngôi sao logo */
+  --teal:#0D9488;       /* màu chính: xanh teal bảng hiệu mới (Tony 30/12) */
   --blue:#2440F0;       /* xanh dương Robotics */
   --blue-soft:#E4ECFF;
   --pink:#FF5C7A;
   /* đầu trang + hero (mẫu A) */
-  --hd-bg:var(--blue); --hd-fg:#fff; --hd-cta-bg:var(--g); --hd-cta-fg:var(--ink);
-  --hero-bg:var(--blue); --hero-fg:#fff; --hero-mut:rgba(255,255,255,.85); --hero-hl:var(--g);
+  --hd-bg:var(--teal); --hd-fg:#fff; --hd-cta-bg:var(--g); --hd-cta-fg:var(--ink);
+  --hero-bg:var(--teal); --hero-fg:#fff; --hero-mut:rgba(255,255,255,.85); --hero-hl:var(--g);
   --logo-ring:#FFFFFF; --logo-star:#FFD23F; --logo-txt:#FFFFFF;
   --f-d:"Lexend","Be Vietnam Pro",system-ui,sans-serif;
   --f-b:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
