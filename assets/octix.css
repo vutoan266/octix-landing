@@ -1,24 +1,24 @@
-/* Octix · giao diện mới 12/2026, theo màu bảng hiệu (xanh mạ #9AD406).
+/* Octix · giao diện mới 12/2026. Màu chính xanh dương logo #2440F0 (Tony 30/12), xanh mạ #9AD406 làm màu phụ.
    Đổi sang mẫu B (nền trắng, đầu trang trắng): thêm class "theme-b" vào thẻ <html>.
    Mọi màu nằm ở :root, sửa ở đây là đổi cả trang. */
 :root{
   --g:#9AD406;          /* xanh mạ bảng hiệu */
   --g-deep:#6E9A00;     /* xanh mạ đậm: viền, chữ nhỏ trên nền trắng */
   --g-text:#4C6B00;     /* chữ xanh trên nền trắng (đủ tương phản) */
-  --g-soft:#F3F9E3;     /* nền nhạt */
-  --g-soft2:#E6F3C4;
+  --g-soft:#F2F5FF;     /* nền nhạt */
+  --g-soft2:#E4ECFF;
   --ink:#0D1233;        /* chữ chính, nút trên nền xanh */
   --ink-2:#1B2250;
   --mut:#4A5070;
-  --line:#E3E8D4;
+  --line:#E1E6F5;
   --bg:#FFFFFF;
   --sun:#FFC21A;        /* vàng ngôi sao logo */
   --blue:#2440F0;       /* xanh dương Robotics */
   --blue-soft:#E4ECFF;
   --pink:#FF5C7A;
   /* đầu trang + hero (mẫu A) */
-  --hd-bg:var(--g); --hd-fg:var(--ink); --hd-cta-bg:var(--ink); --hd-cta-fg:#fff;
-  --hero-bg:var(--g); --hero-fg:var(--ink); --hero-mut:#25330A; --hero-hl:#fff;
+  --hd-bg:var(--blue); --hd-fg:#fff; --hd-cta-bg:var(--g); --hd-cta-fg:var(--ink);
+  --hero-bg:var(--blue); --hero-fg:#fff; --hero-mut:rgba(255,255,255,.85); --hero-hl:var(--g);
   --logo-ring:#FFFFFF; --logo-star:#FFD23F; --logo-txt:#FFFFFF;
   --f-d:"Lexend","Be Vietnam Pro",system-ui,sans-serif;
   --f-b:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -151,6 +151,7 @@ section{padding-block:clamp(56px,8vw,100px)}
 .hero .lead{margin-top:18px;font-size:clamp(17px,1.6vw,20px);color:var(--hero-mut);max-width:40ch;font-weight:500}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero .cta .btn-line{border-color:var(--hero-fg);color:var(--hero-fg)}
+:root:not(.theme-b) .hero .cta .btn-ink,:root:not(.theme-b) .phero .btn-ink{background:var(--g);color:var(--ink)}
 .chips-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chip{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14.5px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.85);color:var(--ink)}
 .theme-b .chip{background:#fff;box-shadow:0 0 0 1.5px var(--line) inset}
